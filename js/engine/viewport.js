@@ -168,11 +168,13 @@ export class Viewport {
     for (const imp of this.imported) imp.root.getChildMeshes().forEach((m) => sg.addShadowCaster(m));
   }
 
-  /** Preview resolution relative to CSS pixels (the engine is created without
-   *  device-ratio adaptation, which keeps phone previews cheap). 0.5 = half. */
+  /** Preview resolution as a fraction of the screen's native pixels. */
   setRenderScale(scale) {
     this.renderScale = scale;
-    this.engine.setHardwareScalingLevel(1 / scale);
+    // 1.0 = the screen's native pixels (CSS size x devicePixelRatio).
+    // Lower values trade sharpness for speed. Level is an absolute divisor.
+    const dpr = window.devicePixelRatio || 1;
+    this.engine.setHardwareScalingLevel(1 / (dpr * scale));
     this.engine.resize();
   }
 
