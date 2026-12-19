@@ -220,6 +220,10 @@ export class Viewport {
       skeletons: result.skeletons.length,
       animations: result.animationGroups.map((g) => ({ name: g.name, from: g.from, to: g.to })),
       morphTargets: [...new Set(morphTargets)],
+      // Used to decide how to drive body/face animation for models without morph targets.
+      meshNames: meshes.map((m) => m.name),
+      materialNames: [...new Set(meshes.map((m) => (m.material ? m.material.name : null)).filter(Boolean))],
+      boneNames: result.skeletons.length ? result.skeletons[0].bones.map((b) => b.name) : [],
     };
     this.imported.push({ root, animationGroups: result.animationGroups, url, info });
     return info;
