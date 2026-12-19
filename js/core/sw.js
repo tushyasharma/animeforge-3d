@@ -1,6 +1,6 @@
 // Service worker: app-shell precache + runtime caching of Babylon.js.
 // Bump VERSION whenever any shell file changes so clients refresh their cache.
-const VERSION = 'v2';
+const VERSION = 'v1';
 const SHELL = `animeforge-shell-${VERSION}`;
 const RUNTIME = `animeforge-runtime-${VERSION}`;
 
