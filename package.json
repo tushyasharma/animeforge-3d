@@ -1,0 +1,11 @@
+{
+  "name": "animeforge-3d",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Local 3D anime production studio (PWA). Stages 1-2.",
+  "scripts": {
+    "serve": "python3 -m http.server 8080",
+    "test": "node tests/schema.test.mjs"
+  }
+}
