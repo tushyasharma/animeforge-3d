@@ -72,6 +72,9 @@ export function mountViewportPanel(container, { allowImport = false, title = '3D
       h('div', { text: `${i.meshCount} meshes · ${i.triangles.toLocaleString()} triangles · ${i.skeletons} skeleton(s)` }),
       h('div', { text: 'Animations: ' + (i.animations.length ? i.animations.map((a) => a.name).join(', ') : 'none embedded') }),
       h('div', { text: 'Morph targets (face): ' + (i.morphTargets.length ? i.morphTargets.join(', ') : 'none — facial animation will not be possible with this model') }),
+      h('details', {}, h('summary', { text: `Bones (${i.boneNames.length})` }), h('div', { class: 'mono small', text: i.boneNames.join(', ') || 'none' })),
+      h('details', {}, h('summary', { text: `Meshes (${i.meshNames.length})` }), h('div', { class: 'mono small', text: i.meshNames.join(', ') })),
+      h('details', {}, h('summary', { text: `Materials (${i.materialNames.length})` }), h('div', { class: 'mono small', text: i.materialNames.join(', ') })),
     );
   }
 
